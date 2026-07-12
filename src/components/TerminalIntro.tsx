@@ -110,8 +110,11 @@ export default function TerminalIntro({ onComplete }: { onComplete?: () => void 
   }, [onComplete]);
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-5 sm:p-8 overflow-hidden pointer-events-none">
-      <div className="relative w-full max-w-4xl bg-black rounded-xl overflow-hidden border border-gray-800/60 shadow-[0_0_30px_-12px_rgba(59,130,246,0.15)] ring-1 ring-white/5 backdrop-blur-sm pointer-events-auto">
+    <div 
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-5 sm:p-8 overflow-hidden pointer-events-auto cursor-pointer"
+      onClick={() => onComplete && onComplete()}
+    >
+      <div className="relative w-full max-w-4xl bg-black rounded-xl overflow-hidden border border-gray-800/60 shadow-[0_0_30px_-12px_rgba(59,130,246,0.15)] ring-1 ring-white/5 backdrop-blur-sm cursor-default">
         {/* MacOS style terminal header */}
         <div className="relative flex items-center px-6 py-4 bg-[#111] border-b border-gray-800/50">
           <div className="flex gap-2.5 shrink-0 z-10" style={{ paddingLeft: '15px', paddingTop: '7px', paddingBottom: '7px' }}>
@@ -130,8 +133,9 @@ export default function TerminalIntro({ onComplete }: { onComplete?: () => void 
         <div
           ref={terminalRef}
           data-lenis-prevent="true"
-          className="p-6 h-[80vh] sm:h-[60vh] overflow-y-auto hide-scrollbar text-2xl sm:text-2xl text-red-500/90 leading-relaxed whitespace-pre-wrap selection:bg-red-500/30 text-left [scrollbar-width:none]"
+          className="p-6 h-[80vh] sm:h-[60vh] overflow-y-auto hide-scrollbar text-2xl sm:text-2xl text-red-500/90 leading-relaxed whitespace-pre-wrap selection:bg-red-500/30 text-left [scrollbar-width:none] cursor-text"
           style={{ paddingLeft: '15px', fontFamily: 'var(--font-vt323)' }}
+          onClick={() => onComplete && onComplete()}
         >
           {renderFormattedText(displayedText)}
           <span className={`inline-block w-2.5 h-6 ml-2 align-middle bg-white shadow-[0_0_8px_rgba(255,255,255,0.6)] ${showCursor ? 'opacity-100' : 'opacity-0'}`}></span>
