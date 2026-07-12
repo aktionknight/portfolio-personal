@@ -20,7 +20,7 @@ Python  C++  JavaScript  React  FastAPI
 [    3.417] Checking git status...
 On branch: master-cuz-im-lazy
 Status: bad commit history
-[    3.891] Loading selected projects...
+[    3.891] Loading selected skills...
 [    4.226]  AI Resume Intelligence System
 [    4.489]  PDF Analysis Engine
 [    4.734]  BlockDAG Smart Contract Platform
@@ -31,7 +31,7 @@ Status: bad commit history
 
 > whoami
 > Aakrit Sharma
-> AI/ML Developer  Builder  Engineer
+> AI/ML/Developer/Builder/Engineer/Designer
 
 > echo "Generating overfitted Models and badly rate limited services"
 > Patched errors. Loading Final Portfolio.
@@ -120,7 +120,7 @@ export default function TerminalIntro({ onComplete }: { onComplete?: () => void 
             <div className="w-3.5 h-3.5 rounded-full bg-green-500/80 border border-green-600"></div>
           </div>
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="text-sm text-gray-500 font-sans tracking-wider font-medium">
+            <div className="text-2xl text-gray-400 tracking-wider font-medium" style={{ fontFamily: 'var(--font-vt323)' }}>
               aakrit@portfolio ~ bash - 80x24
             </div>
           </div>
@@ -129,11 +129,11 @@ export default function TerminalIntro({ onComplete }: { onComplete?: () => void 
         {/* Terminal Content */}
         <div
           ref={terminalRef}
-          className="p-6  h-[80vh] sm:h-[60vh] overflow-y-auto font-sans text-2xl sm:text-base text-red-500/90 leading-relaxed whitespace-pre-wrap selection:bg-red-500/30 text-left   [scrollbar-width:none]"
-          style={{ paddingLeft: '15px' }}
+          className="p-6 h-[80vh] sm:h-[60vh] overflow-y-auto text-2xl sm:text-2xl text-red-500/90 leading-relaxed whitespace-pre-wrap selection:bg-red-500/30 text-left [scrollbar-width:none]"
+          style={{ paddingLeft: '15px', fontFamily: 'var(--font-vt323)' }}
         >
           {renderFormattedText(displayedText)}
-          <span className={`inline-block w-2.5 h-5 ml-2 align-middle bg-white shadow-[0_0_8px_rgba(255,255,255,0.6)] ${showCursor ? 'opacity-100' : 'opacity-0'}`}></span>
+          <span className={`inline-block w-2.5 h-6 ml-2 align-middle bg-white shadow-[0_0_8px_rgba(255,255,255,0.6)] ${showCursor ? 'opacity-100' : 'opacity-0'}`}></span>
         </div>
       </div>
     </div>

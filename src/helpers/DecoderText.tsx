@@ -67,10 +67,10 @@ export default function DecoderText({ text, delay = 0 }: { text: string, delay?:
   }, [text, started]);
 
   return (
-    <span ref={containerRef} className="inline-block relative text-red-500" style={{ color: 'red' }}>
+    <span ref={containerRef} className="inline-block relative">
       {displayText}
       {(!completed || started) && (
-        <span className={`inline-block w-2 md:w-4 h-[0.8em] ml-4 bg-current opacity-80 ${completed ? 'animate-pulse' : ''}`} style={{ paddingLeft: '15px' }}></span>
+        <span className={`inline-block w-2 md:w-4 h-[0.8em] ml-4 opacity-80 ${completed ? 'animate-pulse animation-duration-10' : ''}`} style={{ paddingLeft: '15px', backgroundColor: 'var(--text-primary, currentColor)' }}></span>
       )}
     </span>
   );

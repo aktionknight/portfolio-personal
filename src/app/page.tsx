@@ -1,5 +1,6 @@
 import Hero from "@/sections/Hero";
-import Projects from "@/sections/Projects";
+import About from "@/sections/About";
+import Skills from "@/sections/Skills";
 import IntroManager from "@/components/IntroManager";
 
 export default function Home() {
@@ -7,7 +8,8 @@ export default function Home() {
     <IntroManager>
       <main>
         <Hero />
-        <Projects />
+        <About />
+        <Skills />
       </main>
     </IntroManager>
   );

@@ -45,7 +45,7 @@
 }
 
 :root {
-  --bg-main: #000000;
+  --bg-main: #141212;
   --bg-secondary: #111111;
   --text-primary: #ce4c4c;
   --text-secondary: #cf6260;
@@ -69,7 +69,7 @@
 
   /* 2. Blend the layers together */
   background-blend-mode: multiply;
-  /*background-color: transparent;
+  /* background-color: transparent; */
 
   /* 3. Clip to text boundaries */
   background-clip: text;
@@ -102,21 +102,64 @@ body {
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
   position: relative;
-  text-shadow: 0 0 8px rgba(59, 130, 246, 0.4), 0 0 16px rgba(59, 130, 246, 0.2);
+  /* Chromatic aberration style misaligned blue shadow */
+  text-shadow: 2px 0px 0px rgba(0, 50, 255, 0.3);
+  text-shadow: -1px -2px 0px rgba(7, 210, 115, 0.4);
+  cursor: url('data:image/svg+xml;utf8,<svg width="12" height="12" xmlns="http://www.w3.org/2000/svg"><rect width="12" height="12" fill="%23ce4c4c" /></svg>') 6 6, auto;
+}
+
+a, button, [role="button"], input, select, textarea, .cursor-pointer {
+  cursor: url('data:image/svg+xml;utf8,<svg width="12" height="12" xmlns="http://www.w3.org/2000/svg"><rect width="12" height="12" fill="none" stroke="%23ce4c4c" stroke-width="2" /></svg>') 6 6, pointer !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-shadow: none;
 }
 
 .dithered-text {
-  /* Ensure the text has a solid base color but is transparent for the background clip */
   color: transparent;
-  background-color: var(--text-primary);
-  /* Halftone pattern blended over the background color */
-  background-image: radial-gradient(rgba(0, 0, 0, 0.6) 30%, transparent 40%),
-                    radial-gradient(rgba(0, 0, 0, 0.6) 30%, transparent 40%);
-  background-size: 4px 4px;
-  background-position: 0 0, 2px 2px;
-  /* Clip the background strictly to the text characters */
+  /* The background provides the color: red in the middle fading to transparent at the edges */
+  background-image: radial-gradient(ellipse 75% 75% at center, #ff0000 10%, transparent 100%);
   -webkit-background-clip: text;
   background-clip: text;
+
+  /* The mask provides the uniform grid of perfect dots, ensuring circles are never cut */
+  -webkit-mask-image: radial-gradient(circle, black 45%, transparent 55%);
+  -webkit-mask-size: 5px 5px;
+  mask-image: radial-gradient(circle, rgb(234, 7, 7) 15%, transparent 90%);
+  mask-size: 4px 4px;
+
+  /* Add a subtle red glow */
+  filter: drop-shadow(0 0 4px rgba(255, 0, 0, 0.8));
+  text-shadow: none;
+}
+
+.subtitle {
+  /* Animate from highly blurred mist to clear text */
+  animation: resolveBlur 2s cubic-bezier(0.1, 0.7, 0.1, 1) forwards;
+}
+
+@keyframes resolveBlur {
+  0% {
+    filter: blur(24px) brightness(2);
+    opacity: 0;
+    color: #ff0000;
+  }
+
+  10% {
+    opacity: 0.8;
+  }
+
+  100% {
+    filter: blur(0px) brightness(1);
+    opacity: 1;
+    color: var(--text-secondary);
+  }
 }
 
 /* Base CRT overlay with noise and scanlines */
@@ -156,8 +199,8 @@ body::after {
       rgba(255, 0, 0, 0),
       rgba(255, 0, 0, 0) 50%,
       rgba(255, 0, 0, 0.2) 50%,
-      rgba(255, 0, 0, 0.2));
-  background-size: 100% 4px;
+      rgba(103, 5, 5, 0.2));
+  background-size: 10% 5px;
   position: fixed;
   top: 0;
   left: 0;
@@ -165,7 +208,7 @@ body::after {
   bottom: 0;
   pointer-events: none;
   z-index: 49;
-  animation: scanlinesJitter 0.5s steps(10) infinite;
+  animation: scanlinesJitter 0.5s steps(2) infinite;
 }
 
 @keyframes scanlinesJitter {
@@ -345,21 +388,69 @@ a {
   animation: fadeIn 1s ease-out 0.2s backwards;
 }
 
-.glass-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
+.terminal-card {
+  background: transparent;
+  border: 4px dashed var(--text-secondary);
   padding: 2rem;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  position: relative;
+  transition: all 0.3s ease;
   animation: fadeIn 1s ease-out 0.4s backwards;
   text-align: left;
+  border-radius: 0;
+  font-family: var(--font-mono);
 }
 
-.glass-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(255, 255, 255, 0.2);
+.terminal-card::before,
+.terminal-card::after {
+  content: "+";
+  position: absolute;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-weight: bold;
+  font-size: 1.2rem;
+  line-height: 1;
+  background: var(--bg-main);
+}
+
+.terminal-card::before {
+  top: -9px;
+  left: -6px;
+  padding: 0 2px;
+}
+
+.terminal-card::after {
+  bottom: -9px;
+  right: -6px;
+  padding: 0 2px;
+}
+
+.terminal-card-corner-top-right,
+.terminal-card-corner-bottom-left {
+  position: absolute;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-weight: bold;
+  font-size: 1.2rem;
+  line-height: 1;
+  background: var(--bg-main);
+}
+
+.terminal-card-corner-top-right {
+  top: -9px;
+  right: -6px;
+  padding: 0 2px;
+}
+
+.terminal-card-corner-bottom-left {
+  bottom: -9px;
+  left: -6px;
+  padding: 0 2px;
+}
+
+.terminal-card:hover {
+  background: rgba(255, 0, 0, 0.03);
+  border-color: var(--text-primary);
+  box-shadow: inset 0 0 15px rgba(255, 0, 0, 0.05);
 }
 
 .btn {
@@ -464,4 +555,158 @@ a {
 /* Sections */
 section {
   padding: 6rem 0;
+}
+
+/* ── Skills Section ───────────────────────────────────────────────────────── */
+
+.skills-section {
+  position: relative;
+  z-index: 10;
+}
+
+/* Toggle wrapper */
+.skills-toggle-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.skills-toggle {
+  position: relative;
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(206, 76, 76, 0.3);
+  overflow: hidden;
+  width: fit-content;
+}
+
+.skills-toggle-btn {
+  position: relative;
+  z-index: 2;
+  padding: 0.6rem 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  color: #6b7280;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+}
+
+.skills-toggle-btn.active {
+  color: #ef4444;
+}
+
+.skills-toggle-btn:hover:not(.active) {
+  color: #9ca3af;
+}
+
+.toggle-indicator {
+  font-weight: bold;
+  width: 0.8em;
+  display: inline-block;
+  animation: blink-cursor 1s step-end infinite;
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.skills-toggle-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+.skills-mode-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: #4b5563;
+  letter-spacing: 0.05em;
+  padding-left: 0.25rem;
+}
+
+/* Skills card */
+.skills-card {
+  padding: 1.5rem !important;
+  overflow: hidden;
+}
+
+.skills-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+}
+
+.skills-card-prompt {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #6b7280;
+  letter-spacing: 0.04em;
+}
+
+.skills-card-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #4ade80;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 4px rgba(74, 222, 128, 0.6); }
+  50% { opacity: 0.4; box-shadow: 0 0 8px rgba(74, 222, 128, 0.2); }
+}
+
+.skills-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #4b5563;
+  letter-spacing: 0.04em;
+}
+
+/* Graph container */
+.skills-graph-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.skills-graph-container canvas {
+  max-width: 100%;
+  height: auto !important;
 }
