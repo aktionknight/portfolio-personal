@@ -22,7 +22,7 @@ import SmoothScroll from "@/helpers/SmoothScroll";
 
 export const metadata: Metadata = {
   title: "AAKRIT : PORTFOLIO",
-  description: "A stunning personal portfolio showcasing my best work.",
+  description: "A Personal Terminal-interface inspired portfolio for SDE/ML.",
 };
 
 export default function RootLayout({
