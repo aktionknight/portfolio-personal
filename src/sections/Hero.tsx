@@ -9,7 +9,7 @@ export default function Hero() {
       </h1>
       <div style={{ marginTop: '3rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <p className="subtitle">
-          Computer Engineering Undergrad. Exploring modern AI architectures, LLM/ML techniques and scalable + secure development. Welcome to the portfolio. Enjoy it around here.
+          Computer Engineering Undergrad. Exploring modern AI architectures, LLM/ML techniques and scalable + secure development. Welcome to the portfolio. Toggle the section info for SDE/ML with mouse/up-down buttons. Enjoy it around here and try not to mind the bad humor.
         </p>
         <TerminalInput />
       </div>

@@ -23,8 +23,8 @@ export default async function About() {
           <h2 className="text-4xl font-bold text-red-500 mb-10 font-mono tracking-wider">./about</h2>
           <p className="text-gray-400 text-lg leading-relaxed">
             Welcome to C:/user-aakrit/portfolio.html <br /> I am a Software Engineering Undergrad, Studying in TIET batch of 2027.
-            I am pursuing Computer Engineering specializing in Conversational AI systems. My primary stack and experience lies in Artifical Intelligence practices, LLM architectures and Deep Learning.
-            I also Explore and am learning more in Backend technologies and Scalable Systems and occasional hit the full-stack frameworks to build personal demo SaaS projects and Hackathons.
+            Currently pursuing Computer Engineering specializing in Conversational AI systems. My primary stack and experience lies in Artifical Intelligence practices, LLM architectures and Deep Learning.
+            Exploring and currently learning more in Backend technologies and Scalable Systems and occasionally hittng the full-stack frameworks to build personal demo SaaS projects and Hackathons.
             I also happen to co-found a creative Freelancing Agency @bbarn.in [instagram]//site-live-soon.
           </p>
           <div style={{ marginTop: '4vh' }}>

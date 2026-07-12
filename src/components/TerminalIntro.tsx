@@ -16,7 +16,7 @@ Python  C++  JavaScript  React  FastAPI
 [    2.016] Connecting vector memory...
 [    2.391] Qdrant: online
 [    2.684] RAG pipeline: ready
-[    3.002] Compiling ideas into reality...
+[    3.002] Pushing .env to the repo...
 [    3.417] Checking git status...
 On branch: master-cuz-im-lazy
 Status: bad commit history
@@ -129,7 +129,8 @@ export default function TerminalIntro({ onComplete }: { onComplete?: () => void 
         {/* Terminal Content */}
         <div
           ref={terminalRef}
-          className="p-6 h-[80vh] sm:h-[60vh] overflow-y-auto text-2xl sm:text-2xl text-red-500/90 leading-relaxed whitespace-pre-wrap selection:bg-red-500/30 text-left [scrollbar-width:none]"
+          data-lenis-prevent="true"
+          className="p-6 h-[80vh] sm:h-[60vh] overflow-y-auto hide-scrollbar text-2xl sm:text-2xl text-red-500/90 leading-relaxed whitespace-pre-wrap selection:bg-red-500/30 text-left [scrollbar-width:none]"
           style={{ paddingLeft: '15px', fontFamily: 'var(--font-vt323)' }}
         >
           {renderFormattedText(displayedText)}

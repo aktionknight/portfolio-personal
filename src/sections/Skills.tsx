@@ -49,14 +49,14 @@ export default function Skills() {
 
         <div className="skills-card-header flex-col md:flex-row items-start md:items-center relative">
           <div className="flex flex-col gap-2 font-mono text-sm tracking-wider w-full mb-2 md:mb-0">
-            <div 
+            <div
               className={`cursor-pointer transition-colors flex items-center gap-2 ${mode === "sde" ? "text-red-500" : "text-gray-500 hover:text-gray-400"}`}
               onClick={() => setMode("sde")}
             >
               <span className="w-4 text-right">{mode === "sde" ? <span className="animate-pulse">{'>'}</span> : " "}</span>
               <span>$ tree --skills development --graph</span>
             </div>
-            <div 
+            <div
               className={`cursor-pointer transition-colors flex items-center gap-2 ${mode === "ml" ? "text-red-500" : "text-gray-500 hover:text-gray-400"}`}
               onClick={() => setMode("ml")}
             >

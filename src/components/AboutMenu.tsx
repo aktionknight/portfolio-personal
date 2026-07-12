@@ -6,6 +6,7 @@ const menuItems = [
   { label: "github", url: "https://github.com/aktionknight" },
   { label: "leetcode", url: "https://leetcode.com/aktionknight" },
   { label: "skills", url: "#skills" },
+  { label: "projects", url: "#projects" },
 ];
 
 export default function AboutMenu() {

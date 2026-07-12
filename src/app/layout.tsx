@@ -21,7 +21,7 @@ const vt323 = VT323({
 import SmoothScroll from "@/helpers/SmoothScroll";
 
 export const metadata: Metadata = {
-  title: "Premium Portfolio",
+  title: "AAKRIT : PORTFOLIO",
   description: "A stunning personal portfolio showcasing my best work.",
 };
 
